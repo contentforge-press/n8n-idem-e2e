@@ -5,6 +5,9 @@ on:
     branches: [ main ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   e2e:
     name: real n8n instance replay
@@ -16,11 +19,10 @@ jobs:
 
       - name: Runner spec (this is the "VPS")
         run: |
-          echo "CPU cores : $(nproc)"
-          echo "Memory MB : $(free -m | awk '/Mem:/{print $2}')"
-          echo "Disk      : $(df -h / | awk 'NR==2{print $4}')"
-          echo "OS        : $(lsb_release -ds 2>/dev/null || cat /etc/os-release | head -1)"
-          docker --version
+          echo "cpu_cores=$(nproc)" | tee runner.txt
+          echo "mem_mb=$(free -m | awk '/Mem:/{print $2}')" | tee -a runner.txt
+          echo "image=n8nio/n8n:1.123.103" | tee -a runner.txt
+          docker --version | tee -a runner.txt
 
       - name: Prepare data volume
         run: |
@@ -47,16 +49,17 @@ jobs:
             -e GENERIC_TIMEZONE=UTC \
             n8nio/n8n:1.123.103
 
+          ok=0
           for i in $(seq 1 60); do
             code=$(curl -s -o /dev/null -w '%{http_code}' http://localhost:5678/healthz || true)
             echo "wait $i -> $code"
-            [ "$code" = "200" ] && break
+            if [ "$code" = "200" ]; then ok=1; break; fi
             sleep 2
           done
-          echo "--- healthz ---"
-          curl -s http://localhost:5678/healthz; echo
+          echo "healthz: $(curl -s http://localhost:5678/healthz)"
           echo "--- container log (tail) ---"
           docker logs --tail 15 n8n 2>&1 || true
+          [ "$ok" = "1" ]
 
       - name: Replay the same payload 10 times
         run: |
@@ -75,23 +78,14 @@ jobs:
             else other=$((other+1)); fi
           done
 
-          echo "--- control: a different order_id must be written ---" | tee -a replay.log
-          ctl=$(curl -s -X POST http://localhost:5678/webhook/idem-demo \
+          echo "--- control: different order_id must be written ---" | tee -a replay.log
+          ctl=$(curl -s -w ' | http=%{http_code}' -X POST http://localhost:5678/webhook/idem-demo \
                 -H 'Content-Type: application/json' \
                 -d '{"order_id":"A-1002","amount":99.00,"action":"create"}')
           echo "control | $ctl" | tee -a replay.log
 
-          echo ""
-          echo "RESULT written=$written skipped=$skipped other=$other"
           echo "$written $skipped $other" > result.txt
-
-          echo "## Replay result" >> $GITHUB_STEP_SUMMARY
-          echo "" >> $GITHUB_STEP_SUMMARY
-          echo "| metric | value | expected |" >> $GITHUB_STEP_SUMMARY
-          echo "|---|---|---|" >> $GITHUB_STEP_SUMMARY
-          echo "| written | $written | 1 |" >> $GITHUB_STEP_SUMMARY
-          echo "| duplicate_skipped | $skipped | 9 |" >> $GITHUB_STEP_SUMMARY
-          echo "| other | $other | 0 |" >> $GITHUB_STEP_SUMMARY
+          echo "RESULT written=$written skipped=$skipped other=$other"
 
       - name: Assert the guarantee
         run: |
@@ -100,19 +94,41 @@ jobs:
           [ "$written" = "1" ] || { echo "FAIL: expected exactly 1 written, got $written"; fail=1; }
           [ "$skipped" = "9" ] || { echo "FAIL: expected 9 duplicate_skipped, got $skipped"; fail=1; }
           [ "$other" = "0" ] || { echo "FAIL: unexpected responses: $other"; fail=1; }
-          grep -q '"result":"written"' replay.log || { echo "FAIL: control request was not written"; fail=1; }
-          [ "$fail" = "0" ] && echo "PASS: idempotency gate holds on a real instance"
+          grep -q 'written' <<< "$(tail -1 replay.log)" || { echo "FAIL: control request was not written"; fail=1; }
+          [ "$fail" = "0" ] && echo "PASS: idempotency gate holds on a real n8n 1.123.103 instance"
           exit $fail
 
       - name: Dump n8n log on failure
         if: failure()
         run: docker logs --tail 120 n8n 2>&1 || true
 
-      - name: Upload evidence
+      - name: Publish evidence back to repo
         if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: e2e-evidence
-          path: |
-            replay.log
-            result.txt
+        run: |
+          {
+            echo "# E2E evidence"
+            echo ""
+            echo "- run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+            echo "- commit: $GITHUB_SHA"
+            echo "- time_utc: $(date -u +%FT%TZ)"
+            echo ""
+            echo "## runner (the free machine that ran this)"
+            echo '```'
+            cat runner.txt 2>/dev/null || echo "n/a"
+            echo '```'
+            echo ""
+            echo "## replay"
+            echo '```'
+            cat replay.log 2>/dev/null || echo "(no replay.log)"
+            echo '```'
+            echo ""
+            echo "## result (written skipped other)"
+            echo '```'
+            cat result.txt 2>/dev/null || echo "n/a"
+            echo '```'
+          } > RESULT.md
+          git config user.name "ci-bot"
+          git config user.email "ci-bot@users.noreply.github.com"
+          git add RESULT.md
+          git commit -m "ci: e2e evidence $GITHUB_RUN_ID [skip ci]" || true
+          git push origin HEAD:main || true
