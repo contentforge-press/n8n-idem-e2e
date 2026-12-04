@@ -16,6 +16,8 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Runner spec (this is the "VPS")
         run: |
@@ -60,7 +62,7 @@ jobs:
           probe() { curl -s -o /dev/null -w '%{http_code}' -X POST http://localhost:5678/webhook/idem-demo -H 'Content-Type: application/json' -d '{}'; }
           c=$(probe); echo "probe(initial)=$c"
           if [ "$c" = "404" ]; then
-            echo "webhook not registered -> re-activate inside container then restart"
+            echo "webhook not registered -> re-activate then restart"
             docker exec n8n n8n update:workflow --all --active=true 2>&1 || true
             docker exec n8n n8n list:workflow 2>&1 || true
             docker restart n8n >/dev/null
@@ -73,7 +75,6 @@ jobs:
           fi
           echo "--- container log ---"; docker logs --tail 40 n8n 2>&1 | tail -40
           echo "probe_final=$c" > probe.txt
-          [ "$c" = "404" ] && exit 1 || true
 
       - name: Replay the same payload 10 times
         run: |
@@ -100,6 +101,7 @@ jobs:
           echo "RESULT written=$written skipped=$skipped other=$other"
 
       - name: Assert the guarantee
+        id: assert
         run: |
           read written skipped other < result.txt
           fail=0
@@ -107,7 +109,8 @@ jobs:
           [ "$skipped" = "9" ] || { echo "FAIL: expected 9 duplicate_skipped, got $skipped"; fail=1; }
           [ "$other" = "0" ] || { echo "FAIL: unexpected responses: $other"; fail=1; }
           grep -q 'written' <<< "$(tail -1 replay.log)" || { echo "FAIL: control request not written"; fail=1; }
-          [ "$fail" = "0" ] && echo "PASS: idempotency gate holds on a real n8n 1.123.103 instance"
+          if [ "$fail" = "0" ]; then echo "PASS: idempotency gate holds on a real n8n 1.123.103 instance"; fi
+          echo "verdict=$([ $fail = 0 ] && echo PASS || echo FAIL)" > verdict.txt
           exit $fail
 
       - name: Dump n8n log on failure
@@ -123,6 +126,7 @@ jobs:
             echo "- run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
             echo "- commit: $GITHUB_SHA"
             echo "- time_utc: $(date -u +%FT%TZ)"
+            echo "- verdict: $(cat verdict.txt 2>/dev/null || echo UNKNOWN)"
             echo ""
             echo "## runner"
             echo '```'
@@ -131,7 +135,7 @@ jobs:
             echo ""
             echo "## import"
             echo '```'
-            cat import.log 2>/dev/null | tail -30
+            tail -30 import.log 2>/dev/null
             echo '```'
             echo ""
             echo "## webhook probe"
@@ -149,8 +153,14 @@ jobs:
             cat result.txt 2>/dev/null || echo "n/a"
             echo '```'
           } > RESULT.md
+
           git config user.name "ci-bot"
           git config user.email "ci-bot@users.noreply.github.com"
-          git add RESULT.md
+          git add -A RESULT.md
           git commit -m "ci: e2e evidence $GITHUB_RUN_ID [skip ci]" || true
-          git push origin HEAD:main || true
+          for n in 1 2 3; do
+            git fetch origin main
+            git rebase --autostash origin/main || git rebase --abort || true
+            if git push origin HEAD:main; then echo "pushed on attempt $n"; break; fi
+            sleep 5
+          done
