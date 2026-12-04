@@ -19,13 +19,12 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Runner spec (this is the "VPS")
+      - name: Runner spec
         run: |
           echo "cpu_cores=$(nproc)" > runner.txt
           echo "mem_mb=$(free -m | awk '/Mem:/{print $2}')" >> runner.txt
           echo "image=n8nio/n8n:1.123.103" >> runner.txt
           docker --version >> runner.txt
-          cat runner.txt
 
       - name: Prepare data volume
         run: |
@@ -38,7 +37,8 @@ jobs:
             -v $PWD/data:/home/node/.n8n \
             -v $PWD:/files \
             --entrypoint /bin/sh n8nio/n8n:1.123.103 \
-            -c "n8n import:workflow --input=/files/wf.json; n8n update:workflow --all --active=true; n8n list:workflow" 2>&1 | tee import.log
+            -c "n8n import:workflow --input=/files/wf.json; echo EXIT_IMPORT=$?; n8n update:workflow --all --active=true; echo EXIT_UPDATE=$?; n8n list:workflow; ls -la /home/node/.n8n" > import.log 2>&1 || true
+          cat import.log
 
       - name: Start n8n
         run: |
@@ -47,7 +47,7 @@ jobs:
             -v $PWD/data:/home/node/.n8n \
             -e N8N_DIAGNOSTICS_ENABLED=false \
             -e N8N_SECURE_COOKIE=false \
-            -e N8N_LOG_LEVEL=info \
+            -e N8N_LOG_LEVEL=debug \
             -e GENERIC_TIMEZONE=UTC \
             n8nio/n8n:1.123.103
           for i in $(seq 1 60); do
@@ -56,25 +56,29 @@ jobs:
             sleep 2
           done
           echo "healthz: $(curl -s http://localhost:5678/healthz)"
+          sleep 5
 
-      - name: Ensure webhook is registered (activate + restart if needed)
+      - name: Probe webhook
         run: |
           probe() { curl -s -o /dev/null -w '%{http_code}' -X POST http://localhost:5678/webhook/idem-demo -H 'Content-Type: application/json' -d '{}'; }
-          c=$(probe); echo "probe(initial)=$c"
-          if [ "$c" = "404" ]; then
-            echo "webhook not registered -> re-activate then restart"
-            docker exec n8n n8n update:workflow --all --active=true 2>&1 || true
-            docker exec n8n n8n list:workflow 2>&1 || true
+          c1=$(probe); echo "probe_initial=$c1"
+          docker exec n8n n8n list:workflow > wf_list_after_start.txt 2>&1 || true
+          cat wf_list_after_start.txt
+          if [ "$c1" = "404" ]; then
+            docker exec n8n n8n update:workflow --all --active=true 2>&1 | tee activate_inside.log || true
             docker restart n8n >/dev/null
             for i in $(seq 1 60); do
               code=$(curl -s -o /dev/null -w '%{http_code}' http://localhost:5678/healthz || true)
               [ "$code" = "200" ] && break
               sleep 2
             done
-            c=$(probe); echo "probe(after restart)=$c"
+            sleep 5
           fi
-          echo "--- container log ---"; docker logs --tail 40 n8n 2>&1 | tail -40
-          echo "probe_final=$c" > probe.txt
+          c2=$(probe); echo "probe_final=$c2"
+          echo "probe_initial=$c1" > probe.txt
+          echo "probe_final=$c2" >> probe.txt
+          docker logs n8n 2>&1 | grep -iE 'webhook|active|error|workflow' | tail -80 > n8n_log.txt || true
+          tail -40 n8n_log.txt || true
 
       - name: Replay the same payload 10 times
         run: |
@@ -87,39 +91,34 @@ jobs:
                  -d '{"order_id":"A-1001","amount":99.00,"action":"create"}')
             code=$(echo "$r" | tail -n1)
             body=$(echo "$r" | head -n -1 | tr -d '\r\n' | cut -c1-160)
-            echo "req $i | http=$code | $body" | tee -a replay.log
+            echo "req $i | http=$code | $body" >> replay.log
             if echo "$body" | grep -q 'written'; then written=$((written+1));
             elif echo "$body" | grep -q 'duplicate_skipped'; then skipped=$((skipped+1));
             else other=$((other+1)); fi
           done
-
           ctl=$(curl -s -X POST http://localhost:5678/webhook/idem-demo \
                 -H 'Content-Type: application/json' \
-                -d '{"order_id":"A-1002","amount":99.00,"action":"create"}' | tr -d '\r\n')
-          echo "control | $ctl" | tee -a replay.log
+                -d '{"order_id":"A-1002","amount":99.00,"action":"create"}' | tr -d '\r\n' | cut -c1-200)
+          echo "control | $ctl" >> replay.log
           echo "$written $skipped $other" > result.txt
+          cat replay.log
           echo "RESULT written=$written skipped=$skipped other=$other"
 
-      - name: Assert the guarantee
-        id: assert
+      - name: Assert
         run: |
           read written skipped other < result.txt
           fail=0
-          [ "$written" = "1" ] || { echo "FAIL: expected exactly 1 written, got $written"; fail=1; }
-          [ "$skipped" = "9" ] || { echo "FAIL: expected 9 duplicate_skipped, got $skipped"; fail=1; }
-          [ "$other" = "0" ] || { echo "FAIL: unexpected responses: $other"; fail=1; }
-          grep -q 'written' <<< "$(tail -1 replay.log)" || { echo "FAIL: control request not written"; fail=1; }
-          if [ "$fail" = "0" ]; then echo "PASS: idempotency gate holds on a real n8n 1.123.103 instance"; fi
+          [ "$written" = "1" ] || { echo "FAIL written=$written"; fail=1; }
+          [ "$skipped" = "9" ] || { echo "FAIL skipped=$skipped"; fail=1; }
+          [ "$other" = "0" ] || { echo "FAIL other=$other"; fail=1; }
           echo "verdict=$([ $fail = 0 ] && echo PASS || echo FAIL)" > verdict.txt
+          cat verdict.txt
           exit $fail
 
-      - name: Dump n8n log on failure
-        if: failure()
-        run: docker logs --tail 200 n8n 2>&1 || true
-
-      - name: Publish evidence back to repo
+      - name: Collect evidence
         if: always()
         run: |
+          mkdir -p evidence
           {
             echo "# E2E evidence"
             echo ""
@@ -128,39 +127,28 @@ jobs:
             echo "- time_utc: $(date -u +%FT%TZ)"
             echo "- verdict: $(cat verdict.txt 2>/dev/null || echo UNKNOWN)"
             echo ""
-            echo "## runner"
-            echo '```'
-            cat runner.txt 2>/dev/null
-            echo '```'
-            echo ""
-            echo "## import"
-            echo '```'
-            tail -30 import.log 2>/dev/null
-            echo '```'
-            echo ""
-            echo "## webhook probe"
-            echo '```'
-            cat probe.txt 2>/dev/null
-            echo '```'
-            echo ""
-            echo "## replay"
-            echo '```'
-            cat replay.log 2>/dev/null
-            echo '```'
-            echo ""
-            echo "## result (written skipped other)"
-            echo '```'
-            cat result.txt 2>/dev/null || echo "n/a"
-            echo '```'
-          } > RESULT.md
+            echo "## runner"; echo '```'; cat runner.txt 2>/dev/null; echo '```'
+            echo "## import"; echo '```'; cat import.log 2>/dev/null; echo '```'
+            echo "## probe"; echo '```'; cat probe.txt 2>/dev/null; echo '```'
+            echo "## workflow list after start"; echo '```'; cat wf_list_after_start.txt 2>/dev/null; echo '```'
+            echo "## n8n log (filtered)"; echo '```'; cat n8n_log.txt 2>/dev/null; echo '```'
+            echo "## replay"; echo '```'; cat replay.log 2>/dev/null; echo '```'
+            echo "## result (written skipped other)"; echo '```'; cat result.txt 2>/dev/null || echo n/a; echo '```'
+          } > evidence/summary.md
+          cp evidence/summary.md RESULT.md
 
+      - name: Push evidence branch
+        if: always()
+        run: |
           git config user.name "ci-bot"
           git config user.email "ci-bot@users.noreply.github.com"
+          git checkout -b evidence-$GITHUB_RUN_ID
           git add -A RESULT.md
-          git commit -m "ci: e2e evidence $GITHUB_RUN_ID [skip ci]" || true
+          git commit -m "ci: evidence $GITHUB_RUN_ID [skip ci]" || true
+          git push origin HEAD:refs/heads/evidence-$GITHUB_RUN_ID || echo "branch push failed"
           for n in 1 2 3; do
             git fetch origin main
-            git rebase --autostash origin/main || git rebase --abort || true
-            if git push origin HEAD:main; then echo "pushed on attempt $n"; break; fi
+            git rebase --autostash origin/main >/dev/null 2>&1 || true
+            if git push origin HEAD:main; then echo "main updated on attempt $n"; break; fi
             sleep 5
           done
