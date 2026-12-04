@@ -1,0 +1,118 @@
+name: n8n 1.x idempotency gate E2E
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  e2e:
+    name: real n8n instance replay
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Runner spec (this is the "VPS")
+        run: |
+          echo "CPU cores : $(nproc)"
+          echo "Memory MB : $(free -m | awk '/Mem:/{print $2}')"
+          echo "Disk      : $(df -h / | awk 'NR==2{print $4}')"
+          echo "OS        : $(lsb_release -ds 2>/dev/null || cat /etc/os-release | head -1)"
+          docker --version
+
+      - name: Prepare data volume
+        run: |
+          mkdir -p data
+          sudo chown -R 1000:1000 data
+
+      - name: Import workflow and activate (before start)
+        run: |
+          docker run --rm \
+            -v $PWD/data:/home/node/.n8n \
+            -v $PWD:/files \
+            --entrypoint /bin/sh \
+            n8nio/n8n:1.123.103 \
+            -c "command -v n8n && n8n import:workflow --input=/files/wf.json && n8n update:workflow --all --active=true"
+
+      - name: Start n8n 1.123.103
+        run: |
+          docker run -d --name n8n \
+            -p 5678:5678 \
+            -v $PWD/data:/home/node/.n8n \
+            -e N8N_DIAGNOSTICS_ENABLED=false \
+            -e N8N_PERSONALIZATION_ENABLED=false \
+            -e N8N_SECURE_COOKIE=false \
+            -e GENERIC_TIMEZONE=UTC \
+            n8nio/n8n:1.123.103
+
+          for i in $(seq 1 60); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' http://localhost:5678/healthz || true)
+            echo "wait $i -> $code"
+            [ "$code" = "200" ] && break
+            sleep 2
+          done
+          echo "--- healthz ---"
+          curl -s http://localhost:5678/healthz; echo
+          echo "--- container log (tail) ---"
+          docker logs --tail 15 n8n 2>&1 || true
+
+      - name: Replay the same payload 10 times
+        run: |
+          set -uo pipefail
+          written=0; skipped=0; other=0
+          : > replay.log
+          for i in $(seq 1 10); do
+            r=$(curl -s -w '\n%{http_code}' -X POST http://localhost:5678/webhook/idem-demo \
+                 -H 'Content-Type: application/json' \
+                 -d '{"order_id":"A-1001","amount":99.00,"action":"create"}')
+            body=$(echo "$r" | head -n -1)
+            code=$(echo "$r" | tail -n1)
+            echo "req $i | http=$code | $body" | tee -a replay.log
+            if echo "$body" | grep -q 'written'; then written=$((written+1));
+            elif echo "$body" | grep -q 'duplicate_skipped'; then skipped=$((skipped+1));
+            else other=$((other+1)); fi
+          done
+
+          echo "--- control: a different order_id must be written ---" | tee -a replay.log
+          ctl=$(curl -s -X POST http://localhost:5678/webhook/idem-demo \
+                -H 'Content-Type: application/json' \
+                -d '{"order_id":"A-1002","amount":99.00,"action":"create"}')
+          echo "control | $ctl" | tee -a replay.log
+
+          echo ""
+          echo "RESULT written=$written skipped=$skipped other=$other"
+          echo "$written $skipped $other" > result.txt
+
+          echo "## Replay result" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "| metric | value | expected |" >> $GITHUB_STEP_SUMMARY
+          echo "|---|---|---|" >> $GITHUB_STEP_SUMMARY
+          echo "| written | $written | 1 |" >> $GITHUB_STEP_SUMMARY
+          echo "| duplicate_skipped | $skipped | 9 |" >> $GITHUB_STEP_SUMMARY
+          echo "| other | $other | 0 |" >> $GITHUB_STEP_SUMMARY
+
+      - name: Assert the guarantee
+        run: |
+          read written skipped other < result.txt
+          fail=0
+          [ "$written" = "1" ] || { echo "FAIL: expected exactly 1 written, got $written"; fail=1; }
+          [ "$skipped" = "9" ] || { echo "FAIL: expected 9 duplicate_skipped, got $skipped"; fail=1; }
+          [ "$other" = "0" ] || { echo "FAIL: unexpected responses: $other"; fail=1; }
+          grep -q '"result":"written"' replay.log || { echo "FAIL: control request was not written"; fail=1; }
+          [ "$fail" = "0" ] && echo "PASS: idempotency gate holds on a real instance"
+          exit $fail
+
+      - name: Dump n8n log on failure
+        if: failure()
+        run: docker logs --tail 120 n8n 2>&1 || true
+
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-evidence
+          path: |
+            replay.log
+            result.txt
