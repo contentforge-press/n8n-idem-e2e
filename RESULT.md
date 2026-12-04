@@ -1,9 +1,9 @@
 # E2E evidence
 
-- run: https://github.com/contentforge-press/n8n-idem-e2e/actions/runs/47384277916
-- commit: 01c9a433ebc407a317cdfb519d79017f35e36842
-- time_utc: 2026-12-04T17:12:33Z
-- verdict: verdict=FAIL
+- run: https://github.com/contentforge-press/n8n-idem-e2e/actions/runs/47384606491
+- commit: 7a3d4289f6eb13170a0df6eb3c4c8d7a7eca833f
+- time_utc: 2026-12-04T17:14:20Z
+- verdict: verdict=PASS
 
 ## runner
 ```
@@ -16,68 +16,68 @@ Docker version 29.4.2, build 055a478
 ```
 Unable to find image 'n8nio/n8n:1.123.103' locally
 1.123.103: Pulling from n8nio/n8n
-012e955f887c: Pulling fs layer
-3c839b3458ff: Pulling fs layer
 5caad678056c: Pulling fs layer
-c605f2d2de13: Pulling fs layer
+012e955f887c: Pulling fs layer
+d880364b2705: Pulling fs layer
 4907f4f6eb4a: Pulling fs layer
 9ed34a4e1784: Pulling fs layer
+c605f2d2de13: Pulling fs layer
+5bba59ab9b08: Pulling fs layer
+e2e5036036f3: Pulling fs layer
 5a686d0d9444: Pulling fs layer
+3c839b3458ff: Pulling fs layer
+adc467b4a222: Pulling fs layer
+7e111a52853d: Pulling fs layer
 0ccc62dda694: Pulling fs layer
 4f4fb700ef54: Pulling fs layer
-9cb01a282b64: Pulling fs layer
+8e8b3a3dc02f: Pulling fs layer
 eb7e5951b5fc: Pulling fs layer
-d880364b2705: Pulling fs layer
-e2e5036036f3: Pulling fs layer
+9cb01a282b64: Pulling fs layer
+292a459e2f26: Pulling fs layer
+2f5c4dcd4d1f: Pulling fs layer
 4f4fb700ef54: Pulling fs layer
 1d5ec72e5070: Pulling fs layer
-adc467b4a222: Pulling fs layer
-2f5c4dcd4d1f: Pulling fs layer
-292a459e2f26: Pulling fs layer
-5bba59ab9b08: Pulling fs layer
-7e111a52853d: Pulling fs layer
 80cefa759f69: Pulling fs layer
-8e8b3a3dc02f: Pulling fs layer
 4f4fb700ef54: Already exists
-3c839b3458ff: Download complete
 012e955f887c: Download complete
-4907f4f6eb4a: Download complete
-2f5c4dcd4d1f: Download complete
 5bba59ab9b08: Download complete
+e2e5036036f3: Download complete
+c605f2d2de13: Download complete
 9ed34a4e1784: Download complete
+d880364b2705: Download complete
+3c839b3458ff: Download complete
+0ccc62dda694: Download complete
+80cefa759f69: Download complete
+2f5c4dcd4d1f: Download complete
+4907f4f6eb4a: Download complete
 9cb01a282b64: Download complete
 7e111a52853d: Download complete
-c605f2d2de13: Download complete
-0ccc62dda694: Download complete
-e2e5036036f3: Download complete
-80cefa759f69: Download complete
-d880364b2705: Download complete
 3c839b3458ff: Pull complete
 adc467b4a222: Download complete
-5a686d0d9444: Download complete
-5caad678056c: Download complete
 f76a492b0d6b: Download complete
-292a459e2f26: Download complete
+5a686d0d9444: Download complete
 8e8b3a3dc02f: Download complete
-eb7e5951b5fc: Download complete
+292a459e2f26: Download complete
 1d5ec72e5070: Download complete
-4907f4f6eb4a: Pull complete
-9ed34a4e1784: Pull complete
+5caad678056c: Download complete
+eb7e5951b5fc: Download complete
 c605f2d2de13: Pull complete
+9ed34a4e1784: Pull complete
+4907f4f6eb4a: Pull complete
 5caad678056c: Pull complete
 0ccc62dda694: Pull complete
-5a686d0d9444: Pull complete
-4f4fb700ef54: Pull complete
 9cb01a282b64: Pull complete
+5a686d0d9444: Pull complete
 eb7e5951b5fc: Pull complete
+4f4fb700ef54: Pull complete
 e2e5036036f3: Pull complete
 d880364b2705: Pull complete
 1d5ec72e5070: Pull complete
 2f5c4dcd4d1f: Pull complete
 adc467b4a222: Pull complete
-292a459e2f26: Pull complete
 5bba59ab9b08: Pull complete
 7e111a52853d: Pull complete
+292a459e2f26: Pull complete
 80cefa759f69: Pull complete
 8e8b3a3dc02f: Pull complete
 012e955f887c: Pull complete
@@ -336,12 +336,12 @@ Activation or deactivation will not take effect if n8n is running.
 Please restart n8n for changes to take effect if n8n is currently running.
 EXIT_UPDATE=0
 Permissions 0644 for n8n settings file /home/node/.n8n/config are too wide. This is ignored for now, but in the future n8n will attempt to change the permissions automatically. To automatically enforce correct permissions now set N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS=true (recommended), or turn this check off set N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS=false.
-8BWeHLBcfU31Td1O|01 Idempotency Gate (self-hosted 1.x)
+LtTa3jyllqBFfgAF|01 Idempotency Gate (self-hosted 1.x)
 total 676
-drwxr-xr-x    2 node     node          4096 Dec  4 17:12 .
+drwxr-xr-x    2 node     node          4096 Dec  4 17:14 .
 drwxr-xr-x    1 node     node          4096 Dec  2 08:26 ..
--rw-r--r--    1 node     node            56 Dec  4 17:12 config
--rw-r--r--    1 node     node        675840 Dec  4 17:12 database.sqlite
+-rw-r--r--    1 node     node            56 Dec  4 17:14 config
+-rw-r--r--    1 node     node        675840 Dec  4 17:14 database.sqlite
 ```
 ## probe
 ```
@@ -350,100 +350,121 @@ probe_final=200
 ```
 ## workflow list after start
 ```
-2026-12-04T17:12:30.649Z | warn  | Permissions 0644 for n8n settings file /home/node/.n8n/config are too wide. This is ignored for now, but in the future n8n will attempt to change the permissions automatically. To automatically enforce correct permissions now set N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS=true (recommended), or turn this check off set N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS=false. {"file":"instance-settings.js","function":"ensureSettingsFilePermissions"}
-2026-12-04T17:12:30.659Z | debug | User settings loaded from: /home/node/.n8n/config {"file":"instance-settings.js","function":"loadOrCreate"}
-2026-12-04T17:12:31.396Z | debug | Received CLI command {"execPath":"/usr/local/bin/node","scriptPath":"/usr/local/bin/n8n","args":["list:workflow"],"flags":{"onlyId":false},"file":"cli-parser.js","function":"parse"}
-2026-12-04T17:12:31.398Z | debug | Registering 0 execution context hooks. {"file":"execution-context-hook-registry.service.js","function":"init"}
-2026-12-04T17:12:31.512Z | debug | Lazy-loading nodes and credentials from n8n-nodes-base {"nodes":484,"credentials":389,"file":"lazy-package-directory-loader.js","function":"loadAll"}
-2026-12-04T17:12:31.521Z | debug | Lazy-loading nodes and credentials from @n8n/n8n-nodes-langchain {"nodes":112,"credentials":26,"file":"lazy-package-directory-loader.js","function":"loadAll"}
-2026-12-04T17:12:31.673Z | debug | Context establishment hooks feature is disabled {"file":"load-nodes-and-credentials.js","function":"injectContextEstablishmentHooks"}
-2026-12-04T17:12:31.736Z | debug | Initializing AuthRolesService... {"file":"auth.roles.service.js","function":"init"}
-2026-12-04T17:12:31.742Z | debug | No scopes to update. {"file":"auth.roles.service.js","function":"syncScopes"}
-2026-12-04T17:12:31.743Z | debug | No obsolete scopes to delete. {"file":"auth.roles.service.js","function":"syncScopes"}
-2026-12-04T17:12:31.777Z | debug | No global roles to update. {"file":"auth.roles.service.js","function":"syncRoles"}
-2026-12-04T17:12:31.777Z | debug | No project roles to update. {"file":"auth.roles.service.js","function":"syncRoles"}
-2026-12-04T17:12:31.777Z | debug | No credential roles to update. {"file":"auth.roles.service.js","function":"syncRoles"}
-2026-12-04T17:12:31.777Z | debug | No workflow roles to update. {"file":"auth.roles.service.js","function":"syncRoles"}
-2026-12-04T17:12:31.777Z | debug | AuthRolesService initialized successfully. {"file":"auth.roles.service.js","function":"init"}
-2026-12-04T17:12:31.782Z | info  | 8BWeHLBcfU31Td1O|01 Idempotency Gate (self-hosted 1.x) {"file":"workflow.js"}
+2026-12-04T17:14:18.078Z | warn  | Permissions 0644 for n8n settings file /home/node/.n8n/config are too wide. This is ignored for now, but in the future n8n will attempt to change the permissions automatically. To automatically enforce correct permissions now set N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS=true (recommended), or turn this check off set N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS=false. {"file":"instance-settings.js","function":"ensureSettingsFilePermissions"}
+2026-12-04T17:14:18.086Z | debug | User settings loaded from: /home/node/.n8n/config {"file":"instance-settings.js","function":"loadOrCreate"}
+2026-12-04T17:14:18.636Z | debug | Received CLI command {"execPath":"/usr/local/bin/node","scriptPath":"/usr/local/bin/n8n","args":["list:workflow"],"flags":{"onlyId":false},"file":"cli-parser.js","function":"parse"}
+2026-12-04T17:14:18.638Z | debug | Registering 0 execution context hooks. {"file":"execution-context-hook-registry.service.js","function":"init"}
+2026-12-04T17:14:18.768Z | debug | Lazy-loading nodes and credentials from n8n-nodes-base {"nodes":484,"credentials":389,"file":"lazy-package-directory-loader.js","function":"loadAll"}
+2026-12-04T17:14:18.775Z | debug | Lazy-loading nodes and credentials from @n8n/n8n-nodes-langchain {"nodes":112,"credentials":26,"file":"lazy-package-directory-loader.js","function":"loadAll"}
+2026-12-04T17:14:18.890Z | debug | Context establishment hooks feature is disabled {"file":"load-nodes-and-credentials.js","function":"injectContextEstablishmentHooks"}
+2026-12-04T17:14:18.936Z | debug | Initializing AuthRolesService... {"file":"auth.roles.service.js","function":"init"}
+2026-12-04T17:14:18.941Z | debug | No scopes to update. {"file":"auth.roles.service.js","function":"syncScopes"}
+2026-12-04T17:14:18.941Z | debug | No obsolete scopes to delete. {"file":"auth.roles.service.js","function":"syncScopes"}
+2026-12-04T17:14:18.952Z | debug | No global roles to update. {"file":"auth.roles.service.js","function":"syncRoles"}
+2026-12-04T17:14:18.952Z | debug | No project roles to update. {"file":"auth.roles.service.js","function":"syncRoles"}
+2026-12-04T17:14:18.952Z | debug | No credential roles to update. {"file":"auth.roles.service.js","function":"syncRoles"}
+2026-12-04T17:14:18.953Z | debug | No workflow roles to update. {"file":"auth.roles.service.js","function":"syncRoles"}
+2026-12-04T17:14:18.953Z | debug | AuthRolesService initialized successfully. {"file":"auth.roles.service.js","function":"init"}
+2026-12-04T17:14:18.975Z | info  | LtTa3jyllqBFfgAF|01 Idempotency Gate (self-hosted 1.x) {"file":"workflow.js"}
 ```
 ## n8n log (filtered)
 ```
-2026-12-04T17:12:22.732Z | debug | No workflow roles to update. {"file":"auth.roles.service.js","function":"syncRoles"}
-2026-12-04T17:12:22.807Z | debug | [IsolatedVmBridge] Error handler injected successfully {"file":"logger-proxy.js","function":"exports.debug"}
-2026-12-04T17:12:22.820Z | debug | Workflow history init complete {"file":"start.js","function":"init"}
-2026-12-04T17:12:24.583Z | debug | Starting legacy SQLite execution recovery... {"scopes":["legacy-sqlite-execution-recovery"],"file":"legacy-sqlite-execution-recovery.service.js","function":"cleanupWorkflowExecutions"}
-2026-12-04T17:12:24.584Z | debug | Legacy SQLite execution recovery completed. {"scopes":["legacy-sqlite-execution-recovery"],"file":"legacy-sqlite-execution-recovery.service.js","function":"cleanupWorkflowExecutions"}
-2026-12-04T17:12:25.273Z | debug | Registered a "clear-test-webhooks" event handler on TestWebhooks#handleClearTestWebhooks {"scopes":["pubsub"],"file":"pubsub.registry.js","function":"init"}
-2026-12-04T17:12:25.273Z | debug | Registered a "display-workflow-activation" event handler on ActiveWorkflowManager#handleDisplayWorkflowActivation {"scopes":["pubsub"],"file":"pubsub.registry.js","function":"init"}
-2026-12-04T17:12:25.273Z | debug | Registered a "display-workflow-deactivation" event handler on ActiveWorkflowManager#handleDisplayWorkflowDeactivation {"scopes":["pubsub"],"file":"pubsub.registry.js","function":"init"}
-2026-12-04T17:12:25.273Z | debug | Registered a "display-workflow-activation-error" event handler on ActiveWorkflowManager#handleDisplayWorkflowActivationError {"scopes":["pubsub"],"file":"pubsub.registry.js","function":"init"}
-2026-12-04T17:12:25.273Z | debug | Registered a "add-webhooks-triggers-and-pollers" event handler on ActiveWorkflowManager#handleAddWebhooksTriggersAndPollers {"scopes":["pubsub"],"file":"pubsub.registry.js","function":"init"}
-2026-12-04T17:12:25.273Z | debug | Registered a "remove-triggers-and-pollers" event handler on ActiveWorkflowManager#handleRemoveTriggersAndPollers {"scopes":["pubsub"],"file":"pubsub.registry.js","function":"init"}
-2026-12-04T17:12:25.298Z | debug | Registered rule: wait-node-subworkflow-v2 {"scopes":["breaking-changes"],"file":"breaking-changes.rule-registry.service.js","function":"register"}
-2026-12-04T17:12:25.298Z | debug | Registered rule: cli-activate-all-workflows-v2 {"scopes":["breaking-changes"],"file":"breaking-changes.rule-registry.service.js","function":"register"}
-2026-12-04T17:12:25.298Z | debug | Registered rule: workflow-hooks-deprecated-v2 {"scopes":["breaking-changes"],"file":"breaking-changes.rule-registry.service.js","function":"register"}
-2026-12-04T17:12:25.323Z | info  | Start Active Workflows: {"scopes":["workflow-activation"],"file":"active-workflow-manager.js","function":"addActiveWorkflows"}
-2026-12-04T17:12:25.457Z | debug | Added webhooks for workflow "01 Idempotency Gate (self-hosted 1.x)" (ID 8BWeHLBcfU31Td1O) {"scopes":["workflow-activation"],"workflowId":"8BWeHLBcfU31Td1O","file":"active-workflow-manager.js","function":"addWebhooks"}
-2026-12-04T17:12:25.466Z | info  | Activated workflow "01 Idempotency Gate (self-hosted 1.x)" (ID: 8BWeHLBcfU31Td1O) {"scopes":["workflow-activation"],"workflowName":"01 Idempotency Gate (self-hosted 1.x)","workflowId":"8BWeHLBcfU31Td1O","file":"active-workflow-manager.js","function":"activateWorkflow"}
-2026-12-04T17:12:25.466Z | debug | Finished activating all workflows {"scopes":["workflow-activation"],"file":"active-workflow-manager.js","function":"addActiveWorkflows"}
-2026-12-04T17:12:25.503Z | debug | [IsolatedVmBridge] Error handler injected successfully {"file":"logger-proxy.js","function":"exports.debug"}
-2026-12-04T17:12:28.894Z | debug | Received webhook "POST" for path "idem-demo" {"file":"live-webhooks.js","function":"executeWebhook"}
-2026-12-04T17:12:28.955Z | debug | Execution added {"executionId":"1","file":"active-executions.js","function":"add"}
-2026-12-04T17:12:28.958Z | debug | Execution for workflow 01 Idempotency Gate (self-hosted 1.x) was assigned id 1 {"executionId":"1","file":"workflow-runner.js","function":"runMainProcess"}
-2026-12-04T17:12:28.961Z | debug | Execution ID 1 had Execution data. Running with payload. {"executionId":"1","file":"workflow-runner.js","function":"runMainProcess"}
-2026-12-04T17:12:28.961Z | debug | Workflow execution started {"workflowId":"8BWeHLBcfU31Td1O","file":"logger-proxy.js","function":"exports.debug"}
-2026-12-04T17:12:28.969Z | debug | Started execution of workflow "01 Idempotency Gate (self-hosted 1.x)" from webhook with execution ID 1 {"executionId":"1","file":"webhook-helpers.js","function":"executeWebhook"}
-2026-12-04T17:12:29.002Z | debug | [IsolatedVmBridge] Error handler injected successfully {"file":"logger-proxy.js","function":"exports.debug"}
-2026-12-04T17:12:29.015Z | debug | [IsolatedVmBridge] Error handler injected successfully {"file":"logger-proxy.js","function":"exports.debug"}
-2026-12-04T17:12:29.017Z | debug | Start executing node "收到请求 (POST /idem-demo)" {"node":"收到请求 (POST /idem-demo)","workflowId":"8BWeHLBcfU31Td1O","file":"logger-proxy.js","function":"exports.debug"}
-2026-12-04T17:12:29.018Z | debug | Running node "收到请求 (POST /idem-demo)" started {"node":"收到请求 (POST /idem-demo)","workflowId":"8BWeHLBcfU31Td1O","file":"logger-proxy.js","function":"exports.debug"}
-2026-12-04T17:12:29.018Z | debug | Running node "收到请求 (POST /idem-demo)" finished successfully {"node":"收到请求 (POST /idem-demo)","workflowId":"8BWeHLBcfU31Td1O","file":"logger-proxy.js","function":"exports.debug"}
-2026-12-04T17:12:29.019Z | debug | Start executing node "① 生成指纹 + 查重" {"node":"① 生成指纹 + 查重","workflowId":"8BWeHLBcfU31Td1O","file":"logger-proxy.js","function":"exports.debug"}
-2026-12-04T17:12:29.019Z | debug | Running node "① 生成指纹 + 查重" started {"node":"① 生成指纹 + 查重","workflowId":"8BWeHLBcfU31Td1O","file":"logger-proxy.js","function":"exports.debug"}
-2026-12-04T17:12:29.049Z | debug | Running node "① 生成指纹 + 查重" finished with error {"node":"① 生成指纹 + 查重","workflowId":"8BWeHLBcfU31Td1O","file":"logger-proxy.js","function":"exports.debug"}
-2026-12-04T17:12:29.049Z | debug | Workflow execution finished with error {"error":{"stack":"VMError: Cannot find module 'crypto'\n    at Code:1:113\n    at Code:23:2","level":"error","tags":{},"description":"VMError","lineNumber":1,"node":{"parameters":{"mode":"runOnceForAllItems","language":"javaScript","jsCode":"const crypto = require('crypto');\nconst sd = $getWorkflowStaticData('global');\nif (!sd.ledger) sd.ledger = {};\n\n// 1) 清理过期指纹（默认 24 小时）\nconst TTL = 24 * 60 * 60 * 1000;\nconst now = Date.now();\nlet pruned = 0;\nfor (const k of Object.keys(sd.ledger)) {\n  if (now - sd.ledger[k].t > TTL) { delete sd.ledger[k]; pruned++; }\n}\n\n// 2) 生成业务指纹并查重\nconst out = [];\nfor (const item of $input.all()) {\n  const d = item.json.body || item.json;\n  const biz = [d.order_id, d.amount, d.action].join('|');\n  const key = crypto.createHash('sha256').update(biz).digest('hex').slice(0, 32);\n  const hit = sd.ledger[key] || null;\n  out.push({ json: { key: key, biz: biz, duplicate: !!hit, last_status: hit ? hit.s : null, pruned: pruned, payload: d } });\n}\nreturn out;","notice":""},"id":"63d533a9-74c1-4aa9-8967-61a837b8a1a8","name":"① 生成指纹 + 查重","type":"n8n-nodes-base.code","typeVersion":2,"position":[20,140]},"message":"Cannot find module 'crypto' [line 1]"},"workflowId":"8BWeHLBcfU31Td1O","file":"logger-proxy.js","function":"exports.debug"}
-2026-12-04T17:12:29.050Z | debug | Executing hook (hookFunctionsSave) {"executionId":"1","workflowId":"8BWeHLBcfU31Td1O","file":"execution-lifecycle-hooks.js"}
-2026-12-04T17:12:29.051Z | debug | Save execution data to database for execution ID 1 {"executionId":"1","workflowId":"8BWeHLBcfU31Td1O","finished":false,"stoppedAt":"2026-12-04T17:12:29.050Z","file":"shared-hook-functions.js","function":"updateExistingExecution"}
-2026-12-04T17:12:29.060Z | debug | Execution response promise cleaned {"executionId":"1","file":"active-executions.js","function":"resolveExecutionResponsePromise"}
-2026-12-04T17:12:29.060Z | debug | Execution finalized {"executionId":"1","file":"active-executions.js","function":"finalizeExecution"}
-2026-12-04T17:12:29.060Z | debug | Execution removed {"executionId":"1","file":"active-executions.js"}
-2026-12-04T17:12:31.925Z | debug | Received webhook "POST" for path "idem-demo" {"file":"live-webhooks.js","function":"executeWebhook"}
-2026-12-04T17:12:31.949Z | debug | Execution added {"executionId":"2","file":"active-executions.js","function":"add"}
-2026-12-04T17:12:31.952Z | debug | Execution for workflow 01 Idempotency Gate (self-hosted 1.x) was assigned id 2 {"executionId":"2","file":"workflow-runner.js","function":"runMainProcess"}
-2026-12-04T17:12:31.953Z | debug | Execution ID 2 had Execution data. Running with payload. {"executionId":"2","file":"workflow-runner.js","function":"runMainProcess"}
-2026-12-04T17:12:31.954Z | debug | Workflow execution started {"workflowId":"8BWeHLBcfU31Td1O","file":"logger-proxy.js","function":"exports.debug"}
-2026-12-04T17:12:31.957Z | debug | Started execution of workflow "01 Idempotency Gate (self-hosted 1.x)" from webhook with execution ID 2 {"executionId":"2","file":"webhook-helpers.js","function":"executeWebhook"}
-2026-12-04T17:12:31.995Z | debug | [IsolatedVmBridge] Error handler injected successfully {"file":"logger-proxy.js","function":"exports.debug"}
-2026-12-04T17:12:32.002Z | debug | [IsolatedVmBridge] Error handler injected successfully {"file":"logger-proxy.js","function":"exports.debug"}
-2026-12-04T17:12:32.003Z | debug | Start executing node "收到请求 (POST /idem-demo)" {"node":"收到请求 (POST /idem-demo)","workflowId":"8BWeHLBcfU31Td1O","file":"logger-proxy.js","function":"exports.debug"}
-2026-12-04T17:12:32.003Z | debug | Running node "收到请求 (POST /idem-demo)" started {"node":"收到请求 (POST /idem-demo)","workflowId":"8BWeHLBcfU31Td1O","file":"logger-proxy.js","function":"exports.debug"}
-2026-12-04T17:12:32.003Z | debug | Running node "收到请求 (POST /idem-demo)" finished successfully {"node":"收到请求 (POST /idem-demo)","workflowId":"8BWeHLBcfU31Td1O","file":"logger-proxy.js","function":"exports.debug"}
-2026-12-04T17:12:32.004Z | debug | Start executing node "① 生成指纹 + 查重" {"node":"① 生成指纹 + 查重","workflowId":"8BWeHLBcfU31Td1O","file":"logger-proxy.js","function":"exports.debug"}
-2026-12-04T17:12:32.004Z | debug | Running node "① 生成指纹 + 查重" started {"node":"① 生成指纹 + 查重","workflowId":"8BWeHLBcfU31Td1O","file":"logger-proxy.js","function":"exports.debug"}
-2026-12-04T17:12:32.011Z | debug | Running node "① 生成指纹 + 查重" finished with error {"node":"① 生成指纹 + 查重","workflowId":"8BWeHLBcfU31Td1O","file":"logger-proxy.js","function":"exports.debug"}
-2026-12-04T17:12:32.011Z | debug | Workflow execution finished with error {"error":{"stack":"VMError: Cannot find module 'crypto'\n    at Code:1:113\n    at Code:23:2","level":"error","tags":{},"description":"VMError","lineNumber":1,"node":{"parameters":{"mode":"runOnceForAllItems","language":"javaScript","jsCode":"const crypto = require('crypto');\nconst sd = $getWorkflowStaticData('global');\nif (!sd.ledger) sd.ledger = {};\n\n// 1) 清理过期指纹（默认 24 小时）\nconst TTL = 24 * 60 * 60 * 1000;\nconst now = Date.now();\nlet pruned = 0;\nfor (const k of Object.keys(sd.ledger)) {\n  if (now - sd.ledger[k].t > TTL) { delete sd.ledger[k]; pruned++; }\n}\n\n// 2) 生成业务指纹并查重\nconst out = [];\nfor (const item of $input.all()) {\n  const d = item.json.body || item.json;\n  const biz = [d.order_id, d.amount, d.action].join('|');\n  const key = crypto.createHash('sha256').update(biz).digest('hex').slice(0, 32);\n  const hit = sd.ledger[key] || null;\n  out.push({ json: { key: key, biz: biz, duplicate: !!hit, last_status: hit ? hit.s : null, pruned: pruned, payload: d } });\n}\nreturn out;","notice":""},"id":"63d533a9-74c1-4aa9-8967-61a837b8a1a8","name":"① 生成指纹 + 查重","type":"n8n-nodes-base.code","typeVersion":2,"position":[20,140]},"message":"Cannot find module 'crypto' [line 1]"},"workflowId":"8BWeHLBcfU31Td1O","file":"logger-proxy.js","function":"exports.debug"}
-2026-12-04T17:12:32.012Z | debug | Executing hook (hookFunctionsSave) {"executionId":"2","workflowId":"8BWeHLBcfU31Td1O","file":"execution-lifecycle-hooks.js"}
-2026-12-04T17:12:32.012Z | debug | Save execution data to database for execution ID 2 {"executionId":"2","workflowId":"8BWeHLBcfU31Td1O","finished":false,"stoppedAt":"2026-12-04T17:12:32.012Z","file":"shared-hook-functions.js","function":"updateExistingExecution"}
-2026-12-04T17:12:32.018Z | debug | Execution response promise cleaned {"executionId":"2","file":"active-executions.js","function":"resolveExecutionResponsePromise"}
-2026-12-04T17:12:32.018Z | debug | Execution finalized {"executionId":"2","file":"active-executions.js","function":"finalizeExecution"}
-2026-12-04T17:12:32.018Z | debug | Execution removed {"executionId":"2","file":"active-executions.js"}
+2026-12-04T17:14:11.361Z | debug | Starting legacy SQLite execution recovery... {"scopes":["legacy-sqlite-execution-recovery"],"file":"legacy-sqlite-execution-recovery.service.js","function":"cleanupWorkflowExecutions"}
+2026-12-04T17:14:11.362Z | debug | Legacy SQLite execution recovery completed. {"scopes":["legacy-sqlite-execution-recovery"],"file":"legacy-sqlite-execution-recovery.service.js","function":"cleanupWorkflowExecutions"}
+2026-12-04T17:14:11.902Z | debug | Registered a "clear-test-webhooks" event handler on TestWebhooks#handleClearTestWebhooks {"scopes":["pubsub"],"file":"pubsub.registry.js","function":"init"}
+2026-12-04T17:14:11.902Z | debug | Registered a "display-workflow-activation" event handler on ActiveWorkflowManager#handleDisplayWorkflowActivation {"scopes":["pubsub"],"file":"pubsub.registry.js","function":"init"}
+2026-12-04T17:14:11.902Z | debug | Registered a "display-workflow-deactivation" event handler on ActiveWorkflowManager#handleDisplayWorkflowDeactivation {"scopes":["pubsub"],"file":"pubsub.registry.js","function":"init"}
+2026-12-04T17:14:11.902Z | debug | Registered a "display-workflow-activation-error" event handler on ActiveWorkflowManager#handleDisplayWorkflowActivationError {"scopes":["pubsub"],"file":"pubsub.registry.js","function":"init"}
+2026-12-04T17:14:11.902Z | debug | Registered a "add-webhooks-triggers-and-pollers" event handler on ActiveWorkflowManager#handleAddWebhooksTriggersAndPollers {"scopes":["pubsub"],"file":"pubsub.registry.js","function":"init"}
+2026-12-04T17:14:11.902Z | debug | Registered a "remove-triggers-and-pollers" event handler on ActiveWorkflowManager#handleRemoveTriggersAndPollers {"scopes":["pubsub"],"file":"pubsub.registry.js","function":"init"}
+2026-12-04T17:14:11.920Z | debug | Registered rule: wait-node-subworkflow-v2 {"scopes":["breaking-changes"],"file":"breaking-changes.rule-registry.service.js","function":"register"}
+2026-12-04T17:14:11.920Z | debug | Registered rule: cli-activate-all-workflows-v2 {"scopes":["breaking-changes"],"file":"breaking-changes.rule-registry.service.js","function":"register"}
+2026-12-04T17:14:11.920Z | debug | Registered rule: workflow-hooks-deprecated-v2 {"scopes":["breaking-changes"],"file":"breaking-changes.rule-registry.service.js","function":"register"}
+2026-12-04T17:14:11.941Z | info  | Start Active Workflows: {"scopes":["workflow-activation"],"file":"active-workflow-manager.js","function":"addActiveWorkflows"}
+2026-12-04T17:14:12.075Z | debug | Added webhooks for workflow "01 Idempotency Gate (self-hosted 1.x)" (ID LtTa3jyllqBFfgAF) {"scopes":["workflow-activation"],"workflowId":"LtTa3jyllqBFfgAF","file":"active-workflow-manager.js","function":"addWebhooks"}
+2026-12-04T17:14:12.080Z | debug | [IsolatedVmBridge] Error handler injected successfully {"file":"logger-proxy.js","function":"exports.debug"}
+2026-12-04T17:14:12.080Z | info  | Activated workflow "01 Idempotency Gate (self-hosted 1.x)" (ID: LtTa3jyllqBFfgAF) {"scopes":["workflow-activation"],"workflowName":"01 Idempotency Gate (self-hosted 1.x)","workflowId":"LtTa3jyllqBFfgAF","file":"active-workflow-manager.js","function":"activateWorkflow"}
+2026-12-04T17:14:12.080Z | debug | Finished activating all workflows {"scopes":["workflow-activation"],"file":"active-workflow-manager.js","function":"addActiveWorkflows"}
+2026-12-04T17:14:16.637Z | debug | Received webhook "POST" for path "idem-demo" {"file":"live-webhooks.js","function":"executeWebhook"}
+2026-12-04T17:14:16.690Z | debug | Execution added {"executionId":"1","file":"active-executions.js","function":"add"}
+2026-12-04T17:14:16.693Z | debug | Execution for workflow 01 Idempotency Gate (self-hosted 1.x) was assigned id 1 {"executionId":"1","file":"workflow-runner.js","function":"runMainProcess"}
+2026-12-04T17:14:16.696Z | debug | Execution ID 1 had Execution data. Running with payload. {"executionId":"1","file":"workflow-runner.js","function":"runMainProcess"}
+2026-12-04T17:14:16.696Z | debug | Workflow execution started {"workflowId":"LtTa3jyllqBFfgAF","file":"logger-proxy.js","function":"exports.debug"}
+2026-12-04T17:14:16.702Z | debug | Started execution of workflow "01 Idempotency Gate (self-hosted 1.x)" from webhook with execution ID 1 {"executionId":"1","file":"webhook-helpers.js","function":"executeWebhook"}
+2026-12-04T17:14:16.718Z | debug | [IsolatedVmBridge] Error handler injected successfully {"file":"logger-proxy.js","function":"exports.debug"}
+2026-12-04T17:14:16.739Z | debug | [IsolatedVmBridge] Error handler injected successfully {"file":"logger-proxy.js","function":"exports.debug"}
+2026-12-04T17:14:16.741Z | debug | Start executing node "收到请求 (POST /idem-demo)" {"node":"收到请求 (POST /idem-demo)","workflowId":"LtTa3jyllqBFfgAF","file":"logger-proxy.js","function":"exports.debug"}
+2026-12-04T17:14:16.741Z | debug | Running node "收到请求 (POST /idem-demo)" started {"node":"收到请求 (POST /idem-demo)","workflowId":"LtTa3jyllqBFfgAF","file":"logger-proxy.js","function":"exports.debug"}
+2026-12-04T17:14:16.741Z | debug | Running node "收到请求 (POST /idem-demo)" finished successfully {"node":"收到请求 (POST /idem-demo)","workflowId":"LtTa3jyllqBFfgAF","file":"logger-proxy.js","function":"exports.debug"}
+2026-12-04T17:14:16.742Z | debug | Start executing node "① 生成指纹 + 查重" {"node":"① 生成指纹 + 查重","workflowId":"LtTa3jyllqBFfgAF","file":"logger-proxy.js","function":"exports.debug"}
+2026-12-04T17:14:16.742Z | debug | Running node "① 生成指纹 + 查重" started {"node":"① 生成指纹 + 查重","workflowId":"LtTa3jyllqBFfgAF","file":"logger-proxy.js","function":"exports.debug"}
+2026-12-04T17:14:16.764Z | debug | Running node "① 生成指纹 + 查重" finished successfully {"node":"① 生成指纹 + 查重","workflowId":"LtTa3jyllqBFfgAF","file":"logger-proxy.js","function":"exports.debug"}
+2026-12-04T17:14:16.764Z | debug | Start executing node "② 是否重复?" {"node":"② 是否重复?","workflowId":"LtTa3jyllqBFfgAF","file":"logger-proxy.js","function":"exports.debug"}
+2026-12-04T17:14:16.765Z | debug | Running node "② 是否重复?" started {"node":"② 是否重复?","workflowId":"LtTa3jyllqBFfgAF","file":"logger-proxy.js","function":"exports.debug"}
+2026-12-04T17:14:16.771Z | debug | Running node "② 是否重复?" finished successfully {"node":"② 是否重复?","workflowId":"LtTa3jyllqBFfgAF","file":"logger-proxy.js","function":"exports.debug"}
+2026-12-04T17:14:16.771Z | debug | Start executing node "③ 预占位（writing）" {"node":"③ 预占位（writing）","workflowId":"LtTa3jyllqBFfgAF","file":"logger-proxy.js","function":"exports.debug"}
+2026-12-04T17:14:16.771Z | debug | Running node "③ 预占位（writing）" started {"node":"③ 预占位（writing）","workflowId":"LtTa3jyllqBFfgAF","file":"logger-proxy.js","function":"exports.debug"}
+2026-12-04T17:14:16.777Z | debug | Running node "③ 预占位（writing）" finished successfully {"node":"③ 预占位（writing）","workflowId":"LtTa3jyllqBFfgAF","file":"logger-proxy.js","function":"exports.debug"}
+2026-12-04T17:14:16.778Z | debug | Start executing node "③b 抢占成功?" {"node":"③b 抢占成功?","workflowId":"LtTa3jyllqBFfgAF","file":"logger-proxy.js","function":"exports.debug"}
+2026-12-04T17:14:16.778Z | debug | Running node "③b 抢占成功?" started {"node":"③b 抢占成功?","workflowId":"LtTa3jyllqBFfgAF","file":"logger-proxy.js","function":"exports.debug"}
+2026-12-04T17:14:16.782Z | debug | Running node "③b 抢占成功?" finished successfully {"node":"③b 抢占成功?","workflowId":"LtTa3jyllqBFfgAF","file":"logger-proxy.js","function":"exports.debug"}
+2026-12-04T17:14:16.782Z | debug | Start executing node "④ 写入下游系统（此处为模拟）" {"node":"④ 写入下游系统（此处为模拟）","workflowId":"LtTa3jyllqBFfgAF","file":"logger-proxy.js","function":"exports.debug"}
+2026-12-04T17:14:16.782Z | debug | Running node "④ 写入下游系统（此处为模拟）" started {"node":"④ 写入下游系统（此处为模拟）","workflowId":"LtTa3jyllqBFfgAF","file":"logger-proxy.js","function":"exports.debug"}
+2026-12-04T17:14:16.787Z | debug | Running node "④ 写入下游系统（此处为模拟）" finished successfully {"node":"④ 写入下游系统（此处为模拟）","workflowId":"LtTa3jyllqBFfgAF","file":"logger-proxy.js","function":"exports.debug"}
+2026-12-04T17:14:16.787Z | debug | Start executing node "⑥ 标记完成（done）" {"node":"⑥ 标记完成（done）","workflowId":"LtTa3jyllqBFfgAF","file":"logger-proxy.js","function":"exports.debug"}
+2026-12-04T17:14:16.788Z | debug | Running node "⑥ 标记完成（done）" started {"node":"⑥ 标记完成（done）","workflowId":"LtTa3jyllqBFfgAF","file":"logger-proxy.js","function":"exports.debug"}
+2026-12-04T17:14:16.792Z | debug | Running node "⑥ 标记完成（done）" finished successfully {"node":"⑥ 标记完成（done）","workflowId":"LtTa3jyllqBFfgAF","file":"logger-proxy.js","function":"exports.debug"}
+2026-12-04T17:14:16.792Z | debug | Start executing node "⑦ 返回「已写入」" {"node":"⑦ 返回「已写入」","workflowId":"LtTa3jyllqBFfgAF","file":"logger-proxy.js","function":"exports.debug"}
+2026-12-04T17:14:16.793Z | debug | Running node "⑦ 返回「已写入」" started {"node":"⑦ 返回「已写入」","workflowId":"LtTa3jyllqBFfgAF","file":"logger-proxy.js","function":"exports.debug"}
+2026-12-04T17:14:16.800Z | debug | Running node "⑦ 返回「已写入」" finished successfully {"node":"⑦ 返回「已写入」","workflowId":"LtTa3jyllqBFfgAF","file":"logger-proxy.js","function":"exports.debug"}
+2026-12-04T17:14:16.800Z | debug | Workflow execution finished successfully {"workflowId":"LtTa3jyllqBFfgAF","file":"logger-proxy.js","function":"exports.debug"}
+2026-12-04T17:14:16.802Z | debug | Executing hook (hookFunctionsSave) {"executionId":"1","workflowId":"LtTa3jyllqBFfgAF","file":"execution-lifecycle-hooks.js"}
+2026-12-04T17:14:16.818Z | debug | Save execution data to database for execution ID 1 {"executionId":"1","workflowId":"LtTa3jyllqBFfgAF","finished":true,"stoppedAt":"2026-12-04T17:14:16.801Z","file":"shared-hook-functions.js","function":"updateExistingExecution"}
+2026-12-04T17:14:16.829Z | debug | Execution response promise cleaned {"executionId":"1","file":"active-executions.js","function":"resolveExecutionResponsePromise"}
+2026-12-04T17:14:16.829Z | debug | Execution finalized {"executionId":"1","file":"active-executions.js","function":"finalizeExecution"}
+2026-12-04T17:14:16.829Z | debug | Execution removed {"executionId":"1","file":"active-executions.js"}
+2026-12-04T17:14:19.112Z | debug | Received webhook "POST" for path "idem-demo" {"file":"live-webhooks.js","function":"executeWebhook"}
+2026-12-04T17:14:19.131Z | debug | Execution added {"executionId":"2","file":"active-executions.js","function":"add"}
+2026-12-04T17:14:19.132Z | debug | Execution for workflow 01 Idempotency Gate (self-hosted 1.x) was assigned id 2 {"executionId":"2","file":"workflow-runner.js","function":"runMainProcess"}
+2026-12-04T17:14:19.134Z | debug | Execution ID 2 had Execution data. Running with payload. {"executionId":"2","file":"workflow-runner.js","function":"runMainProcess"}
+2026-12-04T17:14:19.134Z | debug | Workflow execution started {"workflowId":"LtTa3jyllqBFfgAF","file":"logger-proxy.js","function":"exports.debug"}
+2026-12-04T17:14:19.136Z | debug | Started execution of workflow "01 Idempotency Gate (self-hosted 1.x)" from webhook with execution ID 2 {"executionId":"2","file":"webhook-helpers.js","function":"executeWebhook"}
+2026-12-04T17:14:19.165Z | debug | [IsolatedVmBridge] Error handler injected successfully {"file":"logger-proxy.js","function":"exports.debug"}
+2026-12-04T17:14:19.171Z | debug | [IsolatedVmBridge] Error handler injected successfully {"file":"logger-proxy.js","function":"exports.debug"}
+2026-12-04T17:14:19.172Z | debug | Start executing node "收到请求 (POST /idem-demo)" {"node":"收到请求 (POST /idem-demo)","workflowId":"LtTa3jyllqBFfgAF","file":"logger-proxy.js","function":"exports.debug"}
+2026-12-04T17:14:19.172Z | debug | Running node "收到请求 (POST /idem-demo)" started {"node":"收到请求 (POST /idem-demo)","workflowId":"LtTa3jyllqBFfgAF","file":"logger-proxy.js","function":"exports.debug"}
+2026-12-04T17:14:19.172Z | debug | Running node "收到请求 (POST /idem-demo)" finished successfully {"node":"收到请求 (POST /idem-demo)","workflowId":"LtTa3jyllqBFfgAF","file":"logger-proxy.js","function":"exports.debug"}
+2026-12-04T17:14:19.172Z | debug | Start executing node "① 生成指纹 + 查重" {"node":"① 生成指纹 + 查重","workflowId":"LtTa3jyllqBFfgAF","file":"logger-proxy.js","function":"exports.debug"}
+2026-12-04T17:14:19.173Z | debug | Running node "① 生成指纹 + 查重" started {"node":"① 生成指纹 + 查重","workflowId":"LtTa3jyllqBFfgAF","file":"logger-proxy.js","function":"exports.debug"}
+2026-12-04T17:14:19.178Z | debug | Running node "① 生成指纹 + 查重" finished successfully {"node":"① 生成指纹 + 查重","workflowId":"LtTa3jyllqBFfgAF","file":"logger-proxy.js","function":"exports.debug"}
+2026-12-04T17:14:19.179Z | debug | Start executing node "② 是否重复?" {"node":"② 是否重复?","workflowId":"LtTa3jyllqBFfgAF","file":"logger-proxy.js","function":"exports.debug"}
+2026-12-04T17:14:19.179Z | debug | Running node "② 是否重复?" started {"node":"② 是否重复?","workflowId":"LtTa3jyllqBFfgAF","file":"logger-proxy.js","function":"exports.debug"}
+2026-12-04T17:14:19.181Z | debug | Running node "② 是否重复?" finished successfully {"node":"② 是否重复?","workflowId":"LtTa3jyllqBFfgAF","file":"logger-proxy.js","function":"exports.debug"}
+2026-12-04T17:14:19.182Z | debug | Start executing node "⑤ 返回「已跳过」（重复请求）" {"node":"⑤ 返回「已跳过」（重复请求）","workflowId":"LtTa3jyllqBFfgAF","file":"logger-proxy.js","function":"exports.debug"}
+2026-12-04T17:14:19.182Z | debug | Running node "⑤ 返回「已跳过」（重复请求）" started {"node":"⑤ 返回「已跳过」（重复请求）","workflowId":"LtTa3jyllqBFfgAF","file":"logger-proxy.js","function":"exports.debug"}
+2026-12-04T17:14:19.188Z | debug | Running node "⑤ 返回「已跳过」（重复请求）" finished successfully {"node":"⑤ 返回「已跳过」（重复请求）","workflowId":"LtTa3jyllqBFfgAF","file":"logger-proxy.js","function":"exports.debug"}
+2026-12-04T17:14:19.188Z | debug | Workflow execution finished successfully {"workflowId":"LtTa3jyllqBFfgAF","file":"logger-proxy.js","function":"exports.debug"}
+2026-12-04T17:14:19.188Z | debug | Executing hook (hookFunctionsSave) {"executionId":"2","workflowId":"LtTa3jyllqBFfgAF","file":"execution-lifecycle-hooks.js"}
+2026-12-04T17:14:19.191Z | debug | Save execution data to database for execution ID 2 {"executionId":"2","workflowId":"LtTa3jyllqBFfgAF","finished":true,"stoppedAt":"2026-12-04T17:14:19.188Z","file":"shared-hook-functions.js","function":"updateExistingExecution"}
+2026-12-04T17:14:19.196Z | debug | Execution response promise cleaned {"executionId":"2","file":"active-executions.js","function":"resolveExecutionResponsePromise"}
+2026-12-04T17:14:19.196Z | debug | Execution finalized {"executionId":"2","file":"active-executions.js","function":"finalizeExecution"}
+2026-12-04T17:14:19.196Z | debug | Execution removed {"executionId":"2","file":"active-executions.js"}
 ```
 ## replay
 ```
-req 1 | http=200 | 
-req 2 | http=200 | 
-req 3 | http=200 | 
-req 4 | http=200 | 
-req 5 | http=200 | 
-req 6 | http=200 | 
-req 7 | http=200 | 
-req 8 | http=200 | 
-req 9 | http=200 | 
-req 10 | http=200 | 
-control | 
+req 1 | http=200 | {"result":"written","key":"02b27cd3b1575139","written_at":"2026-12-04T17:14:19.323Z"}
+req 2 | http=200 | {"result":"duplicate_skipped","key":"02b27cd3b1575139","last_status":"done"}
+req 3 | http=200 | {"result":"duplicate_skipped","key":"02b27cd3b1575139","last_status":"done"}
+req 4 | http=200 | {"result":"duplicate_skipped","key":"02b27cd3b1575139","last_status":"done"}
+req 5 | http=200 | {"result":"duplicate_skipped","key":"02b27cd3b1575139","last_status":"done"}
+req 6 | http=200 | {"result":"duplicate_skipped","key":"02b27cd3b1575139","last_status":"done"}
+req 7 | http=200 | {"result":"duplicate_skipped","key":"02b27cd3b1575139","last_status":"done"}
+req 8 | http=200 | {"result":"duplicate_skipped","key":"02b27cd3b1575139","last_status":"done"}
+req 9 | http=200 | {"result":"duplicate_skipped","key":"02b27cd3b1575139","last_status":"done"}
+req 10 | http=200 | {"result":"duplicate_skipped","key":"02b27cd3b1575139","last_status":"done"}
+control | {"result":"written","key":"1103453ae508f9e6","written_at":"2026-12-04T17:14:20.454Z"}
 ```
 ## result (written skipped other)
 ```
-0 0 10
+1 9 0
 ```
